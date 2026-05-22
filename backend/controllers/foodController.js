@@ -48,6 +48,7 @@ const listFood = async (req, res) => {
   }
 };
 
+// remove food item
 const removeFooditem = async (req, res) => {
   try {
     const food = await foodModel.findByIdAndDelete(req.body.id);

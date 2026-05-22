@@ -13,6 +13,7 @@ import Checkout from "./pages/Checkout.jsx";
 import "./App.css";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import Thanku from "./pages/Thanku.jsx";
 
 const App = () => {
   const lenis = new Lenis();
@@ -36,6 +37,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/thankYou" element={<Thanku />} />
       </Routes>
       <Footer />
     </>

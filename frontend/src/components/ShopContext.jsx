@@ -8,7 +8,7 @@ export const ShopContext = createContext(null);
 const ShopContextProvider = (props) => {
   const backendUrl = import.meta.env.VITE_API_URL;
   const [cartItems, setCartItems] = useState({});
-  const [total, setTotal] = useState(0)
+  const [total, setTotal] = useState(0);
 
   const addToCart = (itemId) => {
     if (!cartItems[itemId]) {
@@ -22,9 +22,8 @@ const ShopContextProvider = (props) => {
 
   const removeFromCart = (itemId) => {
     setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
-    toast.error("Removed Successfully!");
+    toast.error("Removed From Cart Successfully!");
   };
-
 
   useEffect(() => {
     console.log(cartItems);

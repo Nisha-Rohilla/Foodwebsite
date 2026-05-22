@@ -1,12 +1,13 @@
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ShopContext } from "../components/ShopContext";
 import toast from "react-hot-toast";
 
 const Checkout = () => {
   const { backendUrl } = useContext(ShopContext);
   const [token, setToken] = useState("");
+  const navigate = useNavigate();
 
   const [address, setAddress] = useState({
     name: "",
@@ -72,7 +73,7 @@ const Checkout = () => {
             description: "Test Transaction",
             image: "https://example.com/your_logo",
             // order_id: response.order.id,
-            callback_url: backendUrl + "/api/payment/paymentVerification",
+            // callback_url: backendUrl + "/api/payment/paymentVerification",
             prefill: {
               name: address.name,
               email: address.email,
@@ -87,6 +88,7 @@ const Checkout = () => {
           };
           const rzp1 = new window.Razorpay(options);
           rzp1.open();
+          navigate("/thankYou");
         }
       } catch (error) {
         console.error("Error during checkout:", error);
@@ -234,7 +236,6 @@ const Checkout = () => {
         {/* Payment Integration Placeholder */}
         <div className="text-center p-4 border rounded-lg mb-4">
           <p className="text-gray-600">Payment gateway will go here.</p>
-          
         </div>
         <div className="mb-4">
           <div className="flex justify-between">
@@ -258,19 +259,6 @@ const Checkout = () => {
         >
           Complete Payment
         </button>
-
-        {/* {token ? (
-          <button
-            onClick={token ? handleCheckout : handleToast}
-            className="w-full bg-green-500 text-white py-2 px-4 rounded-md font-semibold mt-4"
-          >
-            Complete Payment
-          </button>
-        ) : (
-          <button className="w-full bg-zinc-200 text-green-500 py-2 px-4 rounded-md font-semibold mt-4 cursor-not-allowed">
-            Please Login To Complete Payment
-          </button>
-        )} */}
       </div>
     </div>
   );

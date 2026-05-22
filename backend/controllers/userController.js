@@ -6,7 +6,7 @@ import validator from "validator";
 //login user
 const loginUser = async (req, res) => {
   const { email, password } = req.body;
-  console.log(password,"pass")
+  console.log(password, "pass");
   const user = await userModel.findOne({ email });
 
   if (!user) {
@@ -15,7 +15,7 @@ const loginUser = async (req, res) => {
     });
   }
 
-  const matchPassword = await bcrypt.compare(password, user.password);
+  const matchPassword = await bcrypt.compare(password, this.password);
 
   if (!matchPassword) {
     res.status(404).json({

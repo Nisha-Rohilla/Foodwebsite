@@ -19,6 +19,7 @@ const Cart = () => {
       const {
         data: { data },
       } = await axios.get(backendUrl + "/api/food/listfooditems");
+      // console.log(data, "respi");
       setFoodList(data);
     } catch (error) {
       console.error(error);
